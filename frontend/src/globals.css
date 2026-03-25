@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* === Custom Theme === */
+@theme {
+  /* Terracotta Editorial palette */
+  --color-ink: #18181B;
+  --color-ink-deep: #09090B;
+  --color-ink-soft: #3F3F46;
+  --color-blush: #F5E6E0;
+  --color-blush-light: #FAF3F0;
+  --color-blush-dark: #E8D5CE;
+  --color-accent: #C2703E;
+  --color-accent-hover: #A65A2E;
+  --color-accent-soft: #FEF3E2;
+  --color-cream: #FAFAF9;
+  --color-stone: #78716C;
+
+  /* Typography */
+  --font-serif: 'Libre Bodoni', Georgia, serif;
+  --font-sans: 'Public Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* === Animations === */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Base styles === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink-deep);
+  background-color: var(--color-blush);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-blush);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
