@@ -36,7 +36,7 @@ function App() {
         <HeroSection
           name={personal_info.name}
           tagline={personal_info.tagline}
-          portraitSrc="/static/images/profile/carla-portrait.webp"
+          portraitSrc="/static/images/profile/carla-portrait-sm.webp"
         />
         <AboutSection
           bio={personal_info.bio}
